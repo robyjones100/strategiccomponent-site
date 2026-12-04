@@ -41,6 +41,12 @@ def natkey(s):
     return re.sub(r"\d+", lambda m: m.group().zfill(12), s)
 
 def load():
+    if not os.path.isfile(SRC):
+        sys.exit(
+            f"Inventory file not found: {SRC}\n"
+            "Put the spreadsheet export at source/inventory.csv (that path is gitignored) "
+            "or pass the CSV path as the first argument."
+        )
     rows = list(csv.reader(open(SRC, encoding="utf-8-sig", newline="")))
     head = [h.strip().upper() for h in rows[0]]
     ix = {h: i for i, h in enumerate(head)}
@@ -101,11 +107,10 @@ def shell(path, title, desc, body, cur="", extra_head="", bp=True):
 <nav aria-label="Main">{nav("/","Home")}{nav("/inventory.html","Inventory")}{nav("/quality.html","Quality")}{nav("/terms.html","Terms")}{nav("/contact.html","Contact")}<a class="btn" href="/rfq.html">Request for quote</a></nav></div></header>
 <main id="main"{' class="bp"' if bp else ""}>{('<div class="bp-bg" aria-hidden="true" data-bps="' + bp_list() + '"></div>') if bp else ""}{body}</main>
 <footer class="site"><div class="wrap"><div class="foot"><a class="foot-home" href="/" aria-label="Strat Com home"><img class="foot-mark" src="/assets/logo-box.svg" alt="SC – Strat Com" width="132" height="132"></a>
-<div class="fcol"><p><strong>Strategic Components, LLC</strong><br>Doing business as Strat Com</p><address>2221 St. George Lane, Suite 7<br>Chico, CA 95926</address></div>
-<div class="fcol"><p><strong>Contact</strong><br><a href="tel:1-888-888-8888">1-888-888-8888</a><br><a href="mailto:sales@strategiccomponent.com">sales@strategiccomponent.com</a><br><a href="mailto:info@strategiccomponent.com">info@strategiccomponent.com</a></p></div>
+<div class="fcol"><p><strong>Strategic Components, LLC</strong><br>Doing business as Strat Com</p><address>Chico, CA</address></div>
+<div class="fcol"><p><strong>Contact</strong><br><a href="mailto:sales@strategiccomponent.com">sales@strategiccomponent.com</a><br><a href="mailto:info@strategiccomponent.com">info@strategiccomponent.com</a><br><a href="/rfq.html">Request for quote</a></p></div>
 <div class="fcol"><p><strong>Site</strong><br><a href="/inventory.html">Inventory</a><br><a href="/quality.html">Quality Assurance</a><br><a href="/terms.html">Terms</a><br><a href="/data-centers.html">Data Centers</a><br><a href="/contact.html">Contact</a></p></div></div>
 <p class="fine">&copy; {datetime.date.today().year} Strategic Components, LLC. All rights reserved.</p>
-<!-- TODO: add CAGE code and SAM registration here -->
 </div></footer><script src="/assets/site.js?v={_asset_v('site.js')}"></script></body></html>'''
 
 def write(path, content):
@@ -208,7 +213,8 @@ def main():
     # home
     org = jsonld({"@context": "https://schema.org", "@type": "Organization", "name": "Strat Com",
                   "legalName": "Strategic Components, LLC", "url": BASE + "/", "logo": BASE + "/assets/logo-box-512.png",
-                  "email": "sales@strategiccomponent.com"})
+                  "email": "sales@strategiccomponent.com",
+                  "address": {"@type": "PostalAddress", "addressLocality": "Chico", "addressRegion": "CA", "addressCountry": "US"}})
     write("/index.html", shell("/index.html", "Strat Com | Aerospace and Defense Components",
         "Strategic Components, LLC supplies obsolete and hard-to-find components to the aerospace and defense industries, and continuous-service parts for AI data center applications. Search the catalog by NSN, part number or description and submit a request for quote.", f'''
 <section class="hero photo"><div class="wrap"><h1>Obsolete and hard-to-find components for aerospace and defense</h1>
@@ -246,13 +252,12 @@ def main():
 <button class="btn solid" type="submit">Submit request</button><p id="status" role="status"></p></form></section>''', cur="/rfq.html"))
 
     write("/contact.html", shell("/contact.html", "Contact | Strat Com",
-        "Contact Strategic Components, LLC (Strat Com) for quotations and general inquiries.", '''
-<section class="wrap pg narrow"><h1>Contact</h1><p class="lede">Strategic Components, LLC, doing business as Strat Com.</p>
+        "Contact Strategic Components, LLC (Strat Com) in Chico, CA. Email sales@strategiccomponent.com or submit a request for quote.", '''
+<section class="wrap pg narrow"><h1>Contact</h1><p class="lede">Strategic Components, LLC, doing business as Strat Com, in Chico, CA. For a quotation, use the request for quote form.</p>
 <dl class="ruled"><dt>Quotations and sales</dt><dd><a href="mailto:sales@strategiccomponent.com">sales@strategiccomponent.com</a></dd>
 <dt>General inquiries</dt><dd><a href="mailto:info@strategiccomponent.com">info@strategiccomponent.com</a></dd>
 <dt>Procurement</dt><dd><a href="mailto:procurement@strategiccomponent.com">procurement@strategiccomponent.com</a></dd>
-<dt>Telephone</dt><dd><a href="tel:1-888-888-8888">1-888-888-8888</a></dd>
-<dt>Address</dt><dd>2221 St. George Lane, Suite 7<br>Chico, CA 95926</dd>
+<dt>Location</dt><dd>Chico, CA</dd>
 </dl><p><a class="btn solid" href="/rfq.html">Request for quote</a></p></section>''', cur="/contact.html"))
 
     write("/terms.html", shell("/terms.html", "Quote and Sales Terms | Strat Com",
@@ -269,9 +274,11 @@ def main():
 
     # housekeeping files
     urls = ["/", "/inventory.html", "/rfq.html", "/quality.html", "/terms.html", "/contact.html", "/data-centers.html"] + [page_url(i) for i in range(2, total + 1)]
+    nojekyll = os.path.join(ROOT, ".nojekyll")
+    if os.path.isfile(nojekyll):
+        os.remove(nojekyll)
     write("/CNAME", "strategiccomponent.com\n")
-    write("/.nojekyll", "")
-    write("/.gitignore", "source/\n__pycache__/\n")
+    write("/.gitignore", "source/\n__pycache__/\n.DS_Store\n.nojekyll\n_site/\n")
     write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>\n")
@@ -284,7 +291,7 @@ TERMS = '''
 
 <h2>Terms of sale</h2>
 <ol class="clauses">
-<li><strong>Orders and payment.</strong> The minimum order is $250. Payment terms are prepayment unless otherwise specified. A convenience fee of 3% applies to all orders paid by credit card. Past-due accounts are subject to a late charge of 1.5% per month.</li>
+<li><strong>Orders and payment.</strong> The minimum order is $300. All orders are prepaid; payment is required in full before shipment. A convenience fee of 3% applies to all orders paid by credit card.</li>
 <li><strong>Delivery.</strong> All items are offered ex works from our shipping location, subject to prior sale and clerical error.</li>
 <li><strong>Condition and certification.</strong> Items are offered in commercial New Surplus condition unless otherwise noted. New Surplus condition is certified visually as to kind, count, condition and identification number, and is accompanied by our certificate of conformance. Unless specifically noted, a quote does not include FAA 8130 certification or OEM trace documentation. An item quoted in AR condition has been used and may require repair or overhaul prior to installation. Any label copy furnished with a quote is representative only, and a quoted quantity may include additional contract numbers or manufacturers.</li>
 <li><strong>Warranty and returns.</strong> Unless otherwise specified, items carry a 90-day warranty. Items must be examined within seven days of receipt, and an RMA number must be obtained from Strat Com before any return. Strat Com does not issue cash refunds; returns are eligible for exchange or credit only. Unless a return results from our error, a restocking fee of 50% applies to special order items and 25% to all other items.</li>
@@ -297,7 +304,6 @@ TERMS = '''
 
 <p>Questions regarding a quote may be directed to <a href="mailto:sales@strategiccomponent.com">sales@strategiccomponent.com</a>.</p>
 <p><a class="btn solid" href="/rfq.html">Request for quote</a></p></section>
-<!-- TODO: replace "our shipping location" with the ship-from city and state once confirmed. -->
 '''
 
 DATACENTERS = '''
@@ -324,7 +330,6 @@ DATACENTERS = '''
 <dt>Related hardware</dt><dd>Structural components, airframe components, fasteners, electronic parts and control panels.</dd>
 </dl>
 <p>We will work with you to meet your needs, as they arise.</p>
-<!-- TODO: confirm the categories above match the product lines to be advertised. -->
 
 <h2 class="nonum">Request a quote</h2>
 <p>We support engine converters and overhaul shops, developers and operators of on-site power, and the contractors who package and maintain it. Submit the part number or NSN, the engine or platform, the quantity and the date you need delivery. If you have only a description or a drawing, send that and we will source the part. You may also <a href="/inventory.html">search the inventory catalog</a>.</p>
@@ -347,4 +352,5 @@ QUALITY = '''
 <p><a class="btn solid" href="/rfq.html">Request for quote</a></p></section>
 '''
 
-main()
+if __name__ == "__main__":
+    main()
