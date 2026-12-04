@@ -1,0 +1,11 @@
+# While Pages deploys from the main branch, Jekyll publishes that branch.
+# These paths stay in the repository and are left out of the site.
+# After Settings > Pages > Source is GitHub Actions, tools/publish_site.py
+# is the allowlist and this file is not published.
+exclude:
+  - README.md
+  - build.py
+  - tools
+  - source
+  - _site
+  - .github

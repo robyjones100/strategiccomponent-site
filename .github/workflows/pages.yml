@@ -1,0 +1,93 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      build_type: ${{ steps.pages.outputs.build_type }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check build.py against a fixture catalog
+        run: python3 tools/check_build.py
+
+      - name: Assemble the public site
+        run: python3 tools/publish_site.py
+
+      - name: Upload site artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: _site
+          if-no-files-found: error
+          retention-days: 5
+
+      - name: Read Pages build type
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          bt=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/tmp/pages-err)
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ] || [ -z "$bt" ]; then
+            echo "Could not read the Pages build type."
+            cat /tmp/pages-err || true
+            bt=unknown
+          fi
+          echo "build_type=$bt" >> "$GITHUB_OUTPUT"
+          echo "Pages build_type is $bt"
+
+      - name: Branch publish is still the live site
+        if: steps.pages.outputs.build_type == 'legacy'
+        run: |
+          echo "Pages still deploys from the main branch (build_type=legacy)."
+          echo "This workflow does not replace that deployment."
+          echo "The live site updates from the branch publish. _config.yml keeps README.md, build.py, tools/, and source/ off the site."
+          echo "After Settings > Pages > Source is GitHub Actions, run this workflow again to publish the allowlist in _site/."
+
+  deploy:
+    needs: build
+    if: >-
+      github.event_name != 'pull_request' &&
+      github.ref == 'refs/heads/main' &&
+      needs.build.outputs.build_type != 'legacy'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download site artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: site
+          path: _site
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
