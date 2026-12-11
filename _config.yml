@@ -13,4 +13,4 @@ exclude:
   - .github
   - inventory.html
   - inventory
-  - data
+  - data/

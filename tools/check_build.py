@@ -76,7 +76,7 @@ def main():
                 ('href="/inventory.html"' not in index + contact + terms + rfq + centers, "fixture pages still link to the catalog"),
                 ("Search the catalog" not in index and "Need a part?" in index, "fixture home page still presents the catalog"),
                 ("/inventory" not in sitemap, "fixture sitemap still lists the catalog"),
-                ("  - inventory.html\n" in config and "  - inventory\n" in config and "  - data\n" in config, "fixture _config.yml does not exclude the catalog"),
+                ("  - inventory.html\n" in config and "  - inventory\n" in config and "  - data/\n" in config, "fixture _config.yml does not exclude the catalog"),
             ]
         else:
             checks += [

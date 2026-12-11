@@ -21,7 +21,8 @@ def catalog_enabled():
     return match.group(1) == "True"
 
 SHOW_CATALOG = catalog_enabled()
-CATALOG_EXCLUDES = ("inventory.html", "inventory", "data")
+# "data/" keeps data/search.json out without also matching data-centers.html.
+CATALOG_EXCLUDES = ("inventory.html", "inventory", "data/")
 
 FILES = [
     "index.html",

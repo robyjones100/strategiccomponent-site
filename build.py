@@ -122,7 +122,9 @@ def pages_config_text():
     """Jekyll exclude list. Catalog paths are added only while SHOW_CATALOG is false."""
     exclude = ["README.md", "build.py", "tools", "source", "_site", ".github"]
     if not SHOW_CATALOG:
-        exclude += ["inventory.html", "inventory", "data"]
+        # "data/" not "data": Jekyll treats an exclude entry as a prefix, so "data"
+        # also drops data-centers.html.
+        exclude += ["inventory.html", "inventory", "data/"]
     lines = [
         "# While Pages deploys from the main branch, Jekyll publishes that branch.",
         "# These paths stay in the repository and are left out of the site.",
