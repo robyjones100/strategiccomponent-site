@@ -329,7 +329,17 @@ def main():
 # ---------------------------------------------------------------- terms page
 TERMS = '''
 <section class="wrap pg narrow terms"><h1>Quote and sales terms</h1>
-<p class="lede">These pages state how Strategic Components, LLC (&ldquo;Strat Com&rdquo;) quotes and sells parts. Open one section from the links. You can also read the sections from top to bottom.</p>
+<p class="lede">These Terms and Conditions govern quotations and sales of parts by Strategic Components, LLC. The links below open each part of the Terms. Buyer may also read the parts in order.</p>
+<h2>Definitions</h2>
+<p>In these Terms and Conditions:</p>
+<ol class="clauses">
+<li><strong>&ldquo;Seller&rdquo;</strong> means Strategic Components, LLC, doing business as Strat Com.</li>
+<li><strong>&ldquo;Buyer&rdquo;</strong> means the person or entity that requests a Quotation or that submits an Order.</li>
+<li><strong>&ldquo;Goods&rdquo;</strong> means the parts and components described in a Quotation or an Order.</li>
+<li><strong>&ldquo;Quotation&rdquo;</strong> means Seller&rsquo;s written offer to sell Goods.</li>
+<li><strong>&ldquo;Order&rdquo;</strong> means Buyer&rsquo;s offer to purchase Goods, which Seller accepts only in the manner stated in these Terms and Conditions.</li>
+<li><strong>&ldquo;Terms&rdquo;</strong> means these Terms and Conditions.</li>
+</ol>
 <div class="termset">
 <nav class="termnav" aria-label="Terms sections">
 <a href="#quotes">Quotes</a>
@@ -341,110 +351,74 @@ TERMS = '''
 </nav>
 <section class="panel" id="quotes" tabindex="-1">
 <h2>Quotes</h2>
-<p>A quote stays open for 30 days unless the quote states another period.</p>
-<p>Price and availability can change until we accept a prepaid order.</p>
-<p>A sale to another buyer can close the offer before that acceptance.</p>
-<p>The quote names the parts, the quantity, the price, and any delivery date.</p>
-<p>One quote line can list more than one contract number.</p>
-<p>One quote line can list more than one manufacturer.</p>
-<p>A sample label shows the type of part.</p>
-<p>The sample label does not promise that every unit carries the same label.</p>
-<h3>Condition and documents</h3>
-<p>The quote states the condition of each part.</p>
-<p>The quote states which documents come with each part.</p>
-<p>We sell the part in that condition and with those documents.</p>
-<p>If the quote says the part is AR, the part has been used.</p>
-<p>An AR part can need repair or overhaul before you install it.</p>
-<p>The minimum order is $300.</p>
-<p>You pay the order in full before we ship. See <a href="#orders">Purchase orders</a>.</p>
+<ol class="clauses">
+<li>A Quotation shall remain open for thirty (30) days, unless that Quotation states a different period.</li>
+<li>Notwithstanding issuance of a Quotation, price and availability shall remain contingent on there having been no intervening sale to another purchaser, until Seller accepts a prepaid Order.</li>
+<li>The Quotation shall identify the Goods, the quantity, the price, and any delivery date that Seller offers.</li>
+<li>A single line of a Quotation may identify more than one contract number, and may identify more than one manufacturer.</li>
+<li>A label specimen furnished with a Quotation illustrates the type of Goods offered. It does not warrant that every unit will bear that same label.</li>
+<li>The Quotation shall state the condition of the Goods and the documents that Seller will supply with them. Seller shall sell the Goods in that stated condition and with those stated documents.</li>
+<li>If the Quotation describes the Goods as &ldquo;AR,&rdquo; the Goods have seen prior use and may require repair or overhaul before Buyer installs them.</li>
+<li>The minimum value of an Order shall be three hundred U.S. dollars ($300). Buyer shall pay the Order in full before shipment, as provided under <a href="#orders">Purchase orders</a>.</li>
+</ol>
 </section>
 <section class="panel" id="orders" tabindex="-1">
 <h2>Commercial purchase orders</h2>
-<p>We accept an order only after we confirm it in writing and we have received payment in full.</p>
-<h3>Payment</h3>
-<p>The minimum order is $300.</p>
-<p>All orders are prepaid.</p>
-<p>Payment is required in full before shipment.</p>
-<p>A credit-card order includes a convenience fee of 3%.</p>
-<h3>Cancellation</h3>
-<p>You may cancel before we accept the order.</p>
-<p>That cancellation has no fee.</p>
-<p>After we accept the order, a cancellation carries a 50% restocking fee.</p>
-<p>The fee applies to every order.</p>
-<p>The quote can state a different fee.</p>
-<p>A written agreement can also state a different fee.</p>
-<p>You may not cancel after we ship.</p>
-<h3>Shipping and inspection</h3>
-<p>We ship ex works from our shipping location.</p>
-<p>Inspect the parts during the first 7 days after delivery.</p>
-<p>A part is nonconforming when it is the wrong part.</p>
-<p>A part is nonconforming when its condition is not the condition on the quote.</p>
-<p>A part is nonconforming when a document named on the quote is missing.</p>
-<p>Use <a href="#returns">Returns and warranty</a> for a nonconforming part.</p>
+<ol class="clauses">
+<li>Seller shall accept an Order only after Seller has confirmed the Order in writing and has received payment in full.</li>
+<li>The minimum value of an Order shall be three hundred U.S. dollars ($300).</li>
+<li>All Orders are prepaid. Payment shall be made in full before shipment.</li>
+<li>Seller shall add a convenience fee of three percent (3%) to any Order that Buyer pays by credit card.</li>
+<li>Buyer may cancel before Seller accepts the Order. Seller shall charge no fee for that cancellation.</li>
+<li>After Seller accepts the Order, cancellation shall carry a restocking fee of fifty percent (50%) of the Order. That fee applies to every Order, unless the Quotation states a different cancellation term or the parties agree in writing to a different term.</li>
+<li>Buyer shall not cancel an Order after Seller has shipped the Goods.</li>
+<li>Seller shall tender the Goods ex works at Seller&rsquo;s shipping location.</li>
+<li>Buyer shall inspect the Goods during the seven (7) days that follow delivery.</li>
+<li>Goods are nonconforming if they are not the Goods that Buyer ordered, if their condition differs from the condition stated in the Quotation, or if a document named in the Quotation is absent. Buyer shall proceed under <a href="#returns">Returns and warranty</a> as to any nonconforming Goods.</li>
+</ol>
 </section>
 <section class="panel" id="returns" tabindex="-1">
 <h2>Returns and warranty</h2>
-<p>We sell each part in the condition named on the quote.</p>
-<p>We supply only the documents named on the quote.</p>
-<p>Inspect the parts during the first 7 days after delivery.</p>
-<p>Ask Strat Com for an RMA before you return a nonconforming part.</p>
-<p>After we authorize the return, we replace the part or we refund the price paid for it.</p>
-<p>Any transferable manufacturer warranty passes to the buyer.</p>
-<p>We make no other warranty, express or implied.</p>
-<p>We do not warrant merchantability.</p>
-<p>We do not warrant fitness for a particular purpose.</p>
+<ol class="clauses">
+<li>Seller sells the Goods solely in the condition stated in the Quotation, and Seller supplies only the documents stated in the Quotation.</li>
+<li>Buyer shall inspect the Goods during the seven (7) days that follow delivery.</li>
+<li>Buyer shall request an RMA from Seller before returning nonconforming Goods.</li>
+<li>After Seller authorizes the return, Seller shall, at Seller&rsquo;s election, replace the nonconforming Goods or refund the price paid for those Goods.</li>
+<li>Any manufacturer warranty that can be transferred shall pass to Buyer.</li>
+<li>EXCEPT AS STATED IN THIS SECTION, SELLER MAKES NO WARRANTY, EXPRESS OR IMPLIED, AND SELLER DISCLAIMS ANY WARRANTY OF MERCHANTABILITY AND ANY WARRANTY OF FITNESS FOR A PARTICULAR PURPOSE.</li>
+</ol>
 </section>
 <section class="panel" id="export" tabindex="-1">
 <h2>Export compliance</h2>
-<p>A quote can include an item that U.S. export rules control.</p>
-<p>Those rules can cover a munitions item or a commerce-controlled item.</p>
-<p>Do not export a controlled item unless the United States has authorized that export.</p>
-<p>Do not sell or give a controlled item to a foreign country without that authorization.</p>
-<p>Do not transfer a controlled item to a person who is not a U.S. person without that authorization.</p>
-<p>You decide which rules apply to your use of the item.</p>
-<p>You obtain the licenses and approvals those rules require.</p>
-<p>A U.S. munitions-export statute can apply.</p>
-<p>The International Traffic in Arms Regulations can apply.</p>
-<p>The Export Administration Regulations can apply.</p>
-<p>Other U.S. export laws can also apply.</p>
-<p>You are not an embassy.</p>
-<p>You are not an agency or a subdivision of a foreign government.</p>
-<p>If you are such a buyer, send Strat Com the required U.S. license before we deliver.</p>
-<p>You may send the license number instead of a copy.</p>
+<ol class="clauses">
+<li>A Quotation may cover Goods that United States export controls restrict, including munitions items and items controlled for commerce.</li>
+<li>Buyer shall not export controlled Goods. Buyer shall not sell or otherwise transfer controlled Goods to a foreign country, or to a person who is not a United States person, unless the United States has authorized that transfer.</li>
+<li>Buyer shall determine which controls apply to Buyer&rsquo;s end use, and Buyer shall obtain every license and approval that those controls require. The International Traffic in Arms Regulations (ITAR) may apply. The Export Administration Regulations (EAR) may apply. Other United States export laws may also apply.</li>
+<li>Buyer represents that Buyer is not an embassy and is not an agency or subdivision of a foreign government. If Buyer is such a purchaser, Buyer shall furnish Seller with the applicable United States license, or with the license number, before Seller delivers the Goods.</li>
+</ol>
 </section>
 <section class="panel" id="government" tabindex="-1">
 <h2>Government business</h2>
-<p>Tell us on the request if the parts are for immediate purchase.</p>
-<p>Tell us if the parts support a government bid.</p>
-<p>An order can support a U.S. government program, including a DLA or DIBBS buy.</p>
-<p>An order can also sit under a prime contract or a subcontract.</p>
-<p>We take on a flowdown only when the confirmed order includes that flowdown.</p>
-<p>A flowdown left out of the confirmed order is not part of the sale.</p>
-<p>A government order uses the same payment rule as any other order.</p>
-<p>The minimum order is $300.</p>
-<p>Payment is required in full before shipment.</p>
+<ol class="clauses">
+<li>Buyer shall state on the request whether Buyer seeks the Goods for immediate purchase or in support of a government bid.</li>
+<li>An Order may support a program of the United States government, including a procurement conducted through DLA or DIBBS. Buyer may also place an Order under a prime contract or a subcontract.</li>
+<li>Seller shall be bound by a flowdown clause only if that clause is set forth in the Order that Seller confirms. A flowdown that the confirmed Order omits forms no part of the sale.</li>
+<li>An Order placed for government business shall be prepaid on the same terms as any other Order. Those terms include a minimum Order value of three hundred U.S. dollars ($300) and payment in full before shipment.</li>
+</ol>
 </section>
 <section class="panel" id="general" tabindex="-1">
 <h2>General</h2>
-<p>These terms govern quotes and sales by Strategic Components, LLC.</p>
-<p>Strategic Components, LLC does business as Strat Com.</p>
-<p>Our written order confirmation and these terms govern that sale.</p>
-<p>If they conflict, the confirmation controls for that sale.</p>
-<h3>Limitation of liability</h3>
-<p>Our liability for a part is limited to the price you paid for that part.</p>
-<p>We are not liable for indirect damages.</p>
-<p>We are not liable for incidental damages.</p>
-<p>We are not liable for consequential damages.</p>
-<p>We are not liable for loss of use, including aircraft downtime.</p>
-<h3>Governing law</h3>
-<p>The laws of the State of West Virginia govern these terms.</p>
-<p>The laws of the State of West Virginia govern each order under these terms.</p>
-<p>Send questions to <a href="mailto:sales@strategiccomponent.com">sales@strategiccomponent.com</a>.</p>
+<ol class="clauses">
+<li>These Terms govern every Quotation that Seller issues and every sale that Seller makes.</li>
+<li>Seller&rsquo;s written confirmation of an Order, together with these Terms, governs that sale. If the confirmation conflicts with these Terms, the confirmation shall control as to that sale.</li>
+<li>Seller&rsquo;s aggregate liability arising out of particular Goods shall not exceed the price Buyer paid for the Goods at issue. Notwithstanding any other provision of these Terms, Seller shall not be liable for indirect, incidental, or consequential damages, or for loss of use, including downtime of an aircraft.</li>
+<li>The laws of the State of West Virginia govern these Terms and each Order placed under them.</li>
+<li>Buyer shall direct questions to <a href="mailto:sales@strategiccomponent.com">sales@strategiccomponent.com</a>.</li>
+</ol>
 </section>
 </div>
 <p><a class="btn solid" href="/rfq.html">Request for quote</a></p></section>
 '''
-
 DATACENTERS = '''
 <section class="wrap pg narrow terms paper"><h1>Continuous-service parts for AI data center power</h1>
 <p class="lede">Strat Com supplies obsolete and hard-to-find components to the aerospace and defense industries. We are extending that supply to the continuous-service and quick-start power equipment that AI data centers require, including converted jet engines and aeroderivative turbines. We supply parts and components, not complete engines or turbines.</p>
@@ -481,7 +455,7 @@ QUALITY = '''
 <p>The Strat Com sourcing department specializes in the procurement of obsolete and discontinued components. We work with a network of suppliers around the world, and we support dozens of OEMs. Capabilities range from nuts and bolts, resistors and transistors, to fire control panels, swash plate assemblies and airframe components, and everything in between.</p>
 
 <h2 class="nonum">Verification and quality control</h2>
-<p>Before we ship, we check the NSN and the part number in the Federal Logistics Information Service database. We do not charge for that check. We review the part. We perform signature testing. The quote states the condition and the documents. Those rules are in our <a href="/terms.html#returns">sale terms</a>.</p>
+<p>Before we ship, we check the NSN and the part number in the Federal Logistics Information Service database. We do not charge for that check. We review the part. The quote states the condition and the documents. Those rules are in our <a href="/terms.html#returns">sale terms</a>.</p>
 
 <h2 class="nonum">Technical library</h2>
 <p>Strat Com maintains a private technical library that is among the most extensive in the industry, covering a wide range of aircraft and engines. The library includes prints and drawings, technical orders, overhaul manuals, work scopes, instructional data, Time Compliance Technical Orders and illustrated parts manuals. It also holds kit information, including cure-date kits, overhaul kits and quick engine change kits.</p>

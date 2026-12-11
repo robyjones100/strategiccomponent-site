@@ -46,7 +46,8 @@ def main():
         checks = [
             ("$300" in terms and "prepaid" in terms.lower() and "before shipment" in terms.lower() and "3%" in terms, "fixture terms missing prepaid $300 terms"),
             ("90-day" not in terms + quality + index + centers and "90 days" not in terms + quality + index + centers, "fixture pages still state a 90-day warranty"),
-            ("30 days" in terms and "50% restocking fee" in terms and "West Virginia" in terms, "fixture terms missing validity, cancellation, or governing law"),
+            (("30 days" in terms or "(30)" in terms) and "50%" in terms and "restocking" in terms and "West Virginia" in terms, "fixture terms missing validity, cancellation, or governing law"),
+            ("signature testing" not in quality, "quality page still mentions signature testing"),
             ("15%" not in terms and "California" not in terms and "Butte" not in terms, "fixture terms still name 15%, California, or Butte County"),
             ("$250" not in terms, "fixture terms still say $250"),
             ("prepayment unless otherwise specified" not in terms, "fixture terms still hedge prepayment"),
