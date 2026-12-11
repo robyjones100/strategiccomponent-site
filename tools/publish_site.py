@@ -5,15 +5,26 @@ The catalog HTML is already generated and committed. This does not run
 build.py and does not need source/inventory.csv.
 """
 import os
+import re
 import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_site")
 
+# Same switch as build.py. False omits the catalog from the published tree.
+def catalog_enabled():
+    text = open(os.path.join(ROOT, "build.py"), encoding="utf-8").read()
+    match = re.search(r"^SHOW_CATALOG\s*=\s*(True|False)\s*$", text, re.M)
+    if not match:
+        sys.exit("build.py is missing SHOW_CATALOG = True or False")
+    return match.group(1) == "True"
+
+SHOW_CATALOG = catalog_enabled()
+CATALOG_EXCLUDES = ("inventory.html", "inventory", "data")
+
 FILES = [
     "index.html",
-    "inventory.html",
     "quality.html",
     "terms.html",
     "contact.html",
@@ -23,9 +34,11 @@ FILES = [
     "sitemap.xml",
     "robots.txt",
     "CNAME",
-    "data/search.json",
 ]
-DIRS = ["assets", "inventory"]
+DIRS = ["assets"]
+if SHOW_CATALOG:
+    FILES += ["inventory.html", "data/search.json"]
+    DIRS.append("inventory")
 
 # Names that must never appear anywhere in the published tree.
 DENY_NAMES = {
@@ -63,10 +76,18 @@ def main():
             sys.exit(f"missing public directory: {rel}")
         shutil.copytree(src, os.path.join(OUT, rel), ignore=ignore_junk)
 
-    for i in range(2, 57):
-        page = os.path.join(OUT, "inventory", f"page-{i}.html")
-        if not os.path.isfile(page):
-            sys.exit(f"missing catalog page: inventory/page-{i}.html")
+    if SHOW_CATALOG:
+        for i in range(2, 57):
+            page = os.path.join(OUT, "inventory", f"page-{i}.html")
+            if not os.path.isfile(page):
+                sys.exit(f"missing catalog page: inventory/page-{i}.html")
+    else:
+        for rel in ("inventory.html", "data/search.json", os.path.join("inventory", "page-2.html")):
+            if os.path.exists(os.path.join(OUT, rel)):
+                sys.exit(f"catalog file was published while SHOW_CATALOG is false: {rel}")
+        for kept in ("inventory.html", "data/search.json", os.path.join("inventory", "page-56.html")):
+            if not os.path.isfile(os.path.join(ROOT, kept)):
+                sys.exit(f"catalog file missing from the repo (restore would need it): {kept}")
 
     bad = []
     html_count = 0
@@ -80,13 +101,15 @@ def main():
                 html_count += 1
     if bad:
         sys.exit("internal files in published tree: " + ", ".join(bad))
-    if html_count != 62:
-        sys.exit(f"expected 62 HTML files, found {html_count}")
+    expect_html = 62 if SHOW_CATALOG else 6
+    if html_count != expect_html:
+        sys.exit(f"expected {expect_html} HTML files, found {html_count}")
 
-    if os.path.getsize(os.path.join(OUT, "inventory.html")) < 100000:
-        sys.exit("inventory.html looks truncated")
-    if os.path.getsize(os.path.join(OUT, "data", "search.json")) < 100000:
-        sys.exit("data/search.json looks truncated")
+    if SHOW_CATALOG:
+        if os.path.getsize(os.path.join(OUT, "inventory.html")) < 100000:
+            sys.exit("inventory.html looks truncated")
+        if os.path.getsize(os.path.join(OUT, "data", "search.json")) < 100000:
+            sys.exit("data/search.json looks truncated")
 
     cname = open(os.path.join(OUT, "CNAME"), encoding="utf-8").read().strip()
     if cname != "strategiccomponent.com":
@@ -94,25 +117,46 @@ def main():
     robots = open(os.path.join(OUT, "robots.txt"), encoding="utf-8").read()
     if "Sitemap: https://strategiccomponent.com/sitemap.xml" not in robots:
         sys.exit("robots.txt is missing the sitemap URL")
+    if "Disallow" in robots:
+        sys.exit("robots.txt should not Disallow the hidden catalog; a 404 is enough")
     sitemap = open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read()
-    for url in (
+    public_urls = [
         "https://strategiccomponent.com/",
-        "https://strategiccomponent.com/inventory.html",
-        "https://strategiccomponent.com/inventory/page-2.html",
-        "https://strategiccomponent.com/inventory/page-56.html",
         "https://strategiccomponent.com/rfq.html",
         "https://strategiccomponent.com/terms.html",
         "https://strategiccomponent.com/contact.html",
         "https://strategiccomponent.com/quality.html",
         "https://strategiccomponent.com/data-centers.html",
-        "https://strategiccomponent.com/sitemap.xml",
-    ):
-        if url.endswith("sitemap.xml"):
-            continue
+    ]
+    catalog_urls = [
+        "https://strategiccomponent.com/inventory.html",
+        "https://strategiccomponent.com/inventory/page-2.html",
+        "https://strategiccomponent.com/inventory/page-56.html",
+    ]
+    for url in public_urls:
         if url not in sitemap:
             sys.exit(f"sitemap.xml is missing {url}")
-    if sitemap.count("<loc>") != 62:
-        sys.exit(f"sitemap URL count changed: {sitemap.count('<loc>')}")
+    if SHOW_CATALOG:
+        for url in catalog_urls:
+            if url not in sitemap:
+                sys.exit(f"sitemap.xml is missing {url}")
+        expect_locs = 62
+    else:
+        for url in catalog_urls:
+            if url in sitemap:
+                sys.exit(f"sitemap.xml still lists hidden catalog URL {url}")
+        if "/inventory" in sitemap:
+            sys.exit("sitemap.xml still lists a catalog URL")
+        expect_locs = 6
+    if sitemap.count("<loc>") != expect_locs:
+        sys.exit(f"sitemap URL count changed: {sitemap.count('<loc>')}, expected {expect_locs}")
+    config = open(os.path.join(ROOT, "_config.yml"), encoding="utf-8").read()
+    for item in CATALOG_EXCLUDES:
+        listed = f"  - {item}\n" in config or config.rstrip().endswith(f"  - {item}")
+        if SHOW_CATALOG and listed:
+            sys.exit(f"_config.yml still excludes {item} while SHOW_CATALOG is true")
+        if not SHOW_CATALOG and not listed:
+            sys.exit(f"_config.yml does not exclude {item} while SHOW_CATALOG is false")
 
     terms = open(os.path.join(OUT, "terms.html"), encoding="utf-8").read()
     contact = open(os.path.join(OUT, "contact.html"), encoding="utf-8").read()
@@ -135,6 +179,15 @@ def main():
         sys.exit("index.html structured data still has a street or telephone")
     if "Chico, CA" not in contact or "sales@strategiccomponent.com" not in contact or "/rfq.html" not in contact:
         sys.exit("contact.html is missing the public contact details")
+    if not SHOW_CATALOG:
+        if "/inventory.html" in index or "Search the catalog" in index or "55,199" in index:
+            sys.exit("home page still sends visitors to the catalog")
+        if "Need a part?" not in index:
+            sys.exit("home page is missing the request-for-quote heading")
+        for name in ("index.html", "quality.html", "terms.html", "contact.html", "rfq.html", "data-centers.html"):
+            page = open(os.path.join(OUT, name), encoding="utf-8").read()
+            if 'href="/inventory.html"' in page or 'action="/inventory.html"' in page:
+                sys.exit(f"{name} still links to the catalog")
 
     banned = [
         "1-888-888-8888",

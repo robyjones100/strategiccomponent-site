@@ -2,6 +2,8 @@
 # These paths stay in the repository and are left out of the site.
 # After Settings > Pages > Source is GitHub Actions, tools/publish_site.py
 # is the allowlist and this file is not published.
+# Catalog publishing follows SHOW_CATALOG in build.py. build.py rewrites
+# this exclude list when it runs, and tools/publish_site.py checks the two agree.
 exclude:
   - README.md
   - build.py
@@ -9,3 +11,6 @@ exclude:
   - source
   - _site
   - .github
+  - inventory.html
+  - inventory
+  - data

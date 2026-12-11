@@ -10,11 +10,13 @@ Public site for [strategiccomponent.com](https://strategiccomponent.com). `build
 
 The generator writes NSN, part number, alternate part numbers, manufacturer, CAGE, description, and end use.
 
+`SHOW_CATALOG` at the top of `build.py` is `False`, so the catalog files stay in the repository and are left off the public site. Set it to `True` and run `python3 build.py` to publish the listing again. `build.py` rewrites the Jekyll exclude list to match the flag.
+
 ## What the site serves
 
 Pages is still set to deploy from the `main` branch at `/`. `_config.yml` tells that Jekyll build to skip this README, `build.py`, `tools/`, and `source/`.
 
-`tools/publish_site.py` copies an allowlist into `_site/` (pages, `assets/`, `data/search.json`, `sitemap.xml`, `robots.txt`, `CNAME`, and the favicon). `.github/workflows/pages.yml` runs that step on every push and pull request. It deploys `_site/` only after Settings → Pages → Source is **GitHub Actions**. Until then the deploy job is skipped and the branch publish stays live.
+`tools/publish_site.py` copies an allowlist into `_site/` (pages, `assets/`, `sitemap.xml`, `robots.txt`, `CNAME`, and the favicon). While `SHOW_CATALOG` is false it leaves out `inventory.html`, `inventory/`, and `data/search.json`. `.github/workflows/pages.yml` runs that step on every push and pull request. It deploys `_site/` only after Settings → Pages → Source is **GitHub Actions**. Until then the deploy job is skipped and the branch publish stays live.
 
 Leave `.nojekyll` out of the repository. If that file is committed, Jekyll stops running, `_config.yml` is ignored, and a branch publish serves every file at the root, including this README and `build.py`. `build.py` removes a leftover `.nojekyll` when it runs.
 

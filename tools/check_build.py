@@ -2,6 +2,7 @@
 """Run build.py against a one-row fixture so the generator can be checked without the private spreadsheet."""
 import datetime
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -37,6 +38,10 @@ def main():
         contact = open(os.path.join(tmp, "contact.html"), encoding="utf-8").read()
         index = open(os.path.join(tmp, "index.html"), encoding="utf-8").read()
         rfq = open(os.path.join(tmp, "rfq.html"), encoding="utf-8").read()
+        centers = open(os.path.join(tmp, "data-centers.html"), encoding="utf-8").read()
+        sitemap = open(os.path.join(tmp, "sitemap.xml"), encoding="utf-8").read()
+        config = open(os.path.join(tmp, "_config.yml"), encoding="utf-8").read()
+        robots = open(os.path.join(tmp, "robots.txt"), encoding="utf-8").read()
         payment = (
             "The minimum order is $300. All orders are prepaid; payment is required in full "
             "before shipment. A convenience fee of 3% applies to all orders paid by credit card."
@@ -60,7 +65,25 @@ def main():
             (not os.path.exists(os.path.join(tmp, ".nojekyll")), "build.py wrote .nojekyll"),
             ("source/" in open(os.path.join(tmp, ".gitignore"), encoding="utf-8").read(), "gitignore missing source/"),
             (str(datetime.date.today().year) in index, "copyright year was not written"),
+            ("Disallow" not in robots, "fixture robots.txt disallows a path"),
+            (os.path.isfile(os.path.join(tmp, "inventory.html")), "fixture build did not keep inventory.html"),
+            (os.path.isfile(os.path.join(tmp, "data", "search.json")), "fixture build did not keep data/search.json"),
         ]
+        flag = re.search(r"^SHOW_CATALOG\s*=\s*(True|False)\s*$", open(os.path.join(tmp, "build.py"), encoding="utf-8").read(), re.M)
+        hidden = flag and flag.group(1) == "False"
+        if hidden:
+            checks += [
+                ('href="/inventory.html"' not in index + contact + terms + rfq + centers, "fixture pages still link to the catalog"),
+                ("Search the catalog" not in index and "Need a part?" in index, "fixture home page still presents the catalog"),
+                ("/inventory" not in sitemap, "fixture sitemap still lists the catalog"),
+                ("  - inventory.html\n" in config and "  - inventory\n" in config and "  - data\n" in config, "fixture _config.yml does not exclude the catalog"),
+            ]
+        else:
+            checks += [
+                ('href="/inventory.html"' in index, "fixture home page is missing the catalog link"),
+                ("/inventory.html" in sitemap, "fixture sitemap is missing the catalog"),
+                ("  - inventory.html\n" not in config, "fixture _config.yml excludes the catalog while SHOW_CATALOG is true"),
+            ]
         failed = [msg for ok, msg in checks if not ok]
         if failed:
             sys.exit("fixture build failed:\n- " + "\n- ".join(failed))
