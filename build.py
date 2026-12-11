@@ -369,9 +369,10 @@ TERMS = '''
 <h3>Cancellation</h3>
 <p>You may cancel before we accept the order.</p>
 <p>That cancellation has no fee.</p>
-<p>After we accept the order, you may cancel only with our written consent.</p>
-<p>If we consent, you pay any cancellation charge or restocking charge from our supplier.</p>
-<p>You also pay a cancellation fee of 15%.</p>
+<p>After we accept the order, a cancellation carries a 50% restocking fee.</p>
+<p>The fee applies to every order.</p>
+<p>The quote can state a different fee.</p>
+<p>A written agreement can also state a different fee.</p>
 <p>You may not cancel after we ship.</p>
 <h3>Shipping and inspection</h3>
 <p>We ship ex works from our shipping location.</p>
@@ -436,9 +437,8 @@ TERMS = '''
 <p>We are not liable for consequential damages.</p>
 <p>We are not liable for loss of use, including aircraft downtime.</p>
 <h3>Governing law</h3>
-<p>The laws of the State of California govern these terms.</p>
-<p>Those laws also govern each order placed under these terms.</p>
-<p>A lawsuit about these terms or an order must be brought in Butte County, California.</p>
+<p>The laws of the State of West Virginia govern these terms.</p>
+<p>The laws of the State of West Virginia govern each order under these terms.</p>
 <p>Send questions to <a href="mailto:sales@strategiccomponent.com">sales@strategiccomponent.com</a>.</p>
 </section>
 </div>
