@@ -349,7 +349,7 @@ TERMS = '''
 <a href="#government">Government</a>
 <a href="#general">General</a>
 </nav>
-<section class="panel" id="quotes" tabindex="-1">
+<section class="panel" id="quotes">
 <h2>Quotes</h2>
 <ol class="clauses">
 <li>A Quotation shall remain open for thirty (30) days, unless that Quotation states a different period.</li>
@@ -362,7 +362,7 @@ TERMS = '''
 <li>The minimum value of an Order shall be three hundred U.S. dollars ($300). Buyer shall pay the Order in full before shipment, as provided under <a href="#orders">Purchase orders</a>.</li>
 </ol>
 </section>
-<section class="panel" id="orders" tabindex="-1">
+<section class="panel" id="orders">
 <h2>Commercial purchase orders</h2>
 <ol class="clauses">
 <li>Seller shall accept an Order only after Seller has confirmed the Order in writing and has received payment in full.</li>
@@ -377,7 +377,7 @@ TERMS = '''
 <li>Goods are nonconforming if they are not the Goods that Buyer ordered, if their condition differs from the condition stated in the Quotation, or if a document named in the Quotation is absent. Buyer shall proceed under <a href="#returns">Returns and warranty</a> as to any nonconforming Goods.</li>
 </ol>
 </section>
-<section class="panel" id="returns" tabindex="-1">
+<section class="panel" id="returns">
 <h2>Returns and warranty</h2>
 <ol class="clauses">
 <li>Seller sells the Goods solely in the condition stated in the Quotation, and Seller supplies only the documents stated in the Quotation.</li>
@@ -388,7 +388,7 @@ TERMS = '''
 <li>EXCEPT AS STATED IN THIS SECTION, SELLER MAKES NO WARRANTY, EXPRESS OR IMPLIED, AND SELLER DISCLAIMS ANY WARRANTY OF MERCHANTABILITY AND ANY WARRANTY OF FITNESS FOR A PARTICULAR PURPOSE.</li>
 </ol>
 </section>
-<section class="panel" id="export" tabindex="-1">
+<section class="panel" id="export">
 <h2>Export compliance</h2>
 <ol class="clauses">
 <li>A Quotation may cover Goods that United States export controls restrict, including munitions items and items controlled for commerce.</li>
@@ -397,7 +397,7 @@ TERMS = '''
 <li>Buyer represents that Buyer is not an embassy and is not an agency or subdivision of a foreign government. If Buyer is such a purchaser, Buyer shall furnish Seller with the applicable United States license, or with the license number, before Seller delivers the Goods.</li>
 </ol>
 </section>
-<section class="panel" id="government" tabindex="-1">
+<section class="panel" id="government">
 <h2>Government business</h2>
 <ol class="clauses">
 <li>Buyer shall state on the request whether Buyer seeks the Goods for immediate purchase or in support of a government bid.</li>
@@ -406,7 +406,7 @@ TERMS = '''
 <li>An Order placed for government business shall be prepaid on the same terms as any other Order. Those terms include a minimum Order value of three hundred U.S. dollars ($300) and payment in full before shipment.</li>
 </ol>
 </section>
-<section class="panel" id="general" tabindex="-1">
+<section class="panel" id="general">
 <h2>General</h2>
 <ol class="clauses">
 <li>These Terms govern every Quotation that Seller issues and every sale that Seller makes.</li>

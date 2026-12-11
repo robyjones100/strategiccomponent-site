@@ -161,8 +161,9 @@ form#rfq input[type=checkbox]{width:1.1rem;height:1.1rem;margin:0;flex:none;acce
 @media(max-width:700px){.pband{display:block;min-height:calc(100vw/1.5 + 6.4rem);padding:1.5rem 0 0;background:linear-gradient(#04032b 0,rgba(4,3,43,.78) 18%,rgba(4,3,43,0) 44%) center bottom/100% calc(100vw/1.5) no-repeat,url(/assets/eagle.jpg) center bottom/100% auto no-repeat,#04032b}.pband .wrap{padding-bottom:0}}
 
 /* Terms sections: real links, so they work without JavaScript and can be shared. */
-.termnav{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.4rem}
-.termnav a{display:inline-block;padding:.5rem .8rem;border:1px solid var(--ink);background:#fff;text-decoration:none;font:600 .95rem/1.3 "IBM Plex Sans",sans-serif}
+.wrap.pg.narrow.terms:not(.paper){max-width:var(--max)}
+.termnav{display:flex;flex-wrap:nowrap;gap:.15rem;margin:0 0 .75rem;overflow-x:auto}
+.termnav a{flex:1 1 auto;text-align:center;white-space:nowrap;padding:.55rem .45rem;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--ink);text-decoration:none;font:600 .92rem/1.3 "IBM Plex Sans",sans-serif}
 .termnav a:hover{background:#eceef4}
 .termset:not(:has(.panel:target)) .termnav a[href="#quotes"],
 .termset:has(#quotes:target) .termnav a[href="#quotes"],
@@ -170,18 +171,23 @@ form#rfq input[type=checkbox]{width:1.1rem;height:1.1rem;margin:0;flex:none;acce
 .termset:has(#returns:target) .termnav a[href="#returns"],
 .termset:has(#export:target) .termnav a[href="#export"],
 .termset:has(#government:target) .termnav a[href="#government"],
-.termset:has(#general:target) .termnav a[href="#general"]{background:var(--ink);color:#fff}
-.panel{display:none;scroll-margin-top:1rem}
+.termset:has(#general:target) .termnav a[href="#general"]{border-bottom-color:var(--amber);background:#fff;color:var(--ink)}
+.panel{display:none;scroll-margin-top:1rem;background:#fff;border:1px solid var(--rule);padding:2.5rem 2.75rem 2.75rem}
+.panel:focus,.panel:focus-visible,.panel:target{outline:none}
 .panel:target{display:block}
 .termset:not(:has(.panel:target)) #quotes{display:block}
-.terms .panel h2{margin-top:0}
+.terms .panel h2{margin:0 0 .8rem}
+.terms .clauses{list-style-position:outside;margin:.2rem 0 0;padding-left:2.75rem}
+.terms .clauses li{padding-left:.4rem}
 .terms h3{font:600 1.15rem/1.3 "IBM Plex Sans",sans-serif;color:var(--ink);margin:1.4rem 0 .4rem}
 @media(max-width:700px){
-.termnav{gap:.35rem}
-.termnav a{flex:1 1 calc(50% - .35rem);text-align:center;padding:.65rem .5rem}
+.termnav{gap:0}
+.termnav a{flex:0 0 auto;padding:.7rem .85rem}
+.panel{padding:1.5rem 1.35rem 1.75rem}
+.terms .clauses{padding-left:2.1rem}
 }
 @media print{
 .termnav{display:none}
-.panel{display:block}
+.panel{display:block;border:0;padding:0}
 .panel h2{break-after:avoid}
 }
