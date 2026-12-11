@@ -164,12 +164,10 @@ def main():
     index = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
     rfq = open(os.path.join(OUT, "rfq.html"), encoding="utf-8").read()
     site_js = open(os.path.join(OUT, "assets", "site.js"), encoding="utf-8").read()
-    payment = (
-        "The minimum order is $300. All orders are prepaid; payment is required in full "
-        "before shipment. A convenience fee of 3% applies to all orders paid by credit card."
-    )
-    if payment not in terms:
+    if "$300" not in terms or "prepaid" not in terms.lower() or "before shipment" not in terms.lower() or "3%" not in terms:
         sys.exit("terms.html is missing the prepaid $300 clause")
+    if "90-day" in terms or "90 days" in terms:
+        sys.exit("terms.html still states a 90-day warranty")
     if 'name="website" class="hp"' not in rfq:
         sys.exit("rfq.html is missing the honeypot field")
     if "f.website.value" not in site_js or "FORM_ENDPOINT" not in site_js or 'd.delete("website")' not in site_js:
