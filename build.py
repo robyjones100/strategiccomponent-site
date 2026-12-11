@@ -263,7 +263,7 @@ def main():
 <section class="band"><div class="wrap"><h2>Capabilities</h2>
 <p class="prose">Capabilities range from nuts and bolts, resistors and transistors, to fire control panels, swash plate assemblies and airframe components, and everything in between.</p>
 <details class="fold" open><summary><h2>Markets</h2></summary>
-<dl class="ruled"><dt>Aerospace and defense</dt><dd>Obsolete, discontinued and hard-to-find components, drawn from our own spare parts inventory and a network of trusted suppliers worldwide. See <a href="/quality.html">quality assurance</a>.</dd>
+<dl class="ruled"><dt>Aerospace and defense</dt><dd>Obsolete, discontinued and hard-to-find components, sourced through a network of suppliers worldwide. See <a href="/quality.html">quality assurance</a>.</dd>
 <dt>AI data center power</dt><dd>Parts for continuous service and for quick-start generation, including converted jet engines and aeroderivative turbines. See <a href="/data-centers.html">data centers</a>.</dd></dl></details>
 <details class="fold" open><summary><h2>Procurement</h2></summary>
 <dl class="ruled">{home_procure}</dl></details></div></section>
@@ -273,7 +273,7 @@ def main():
 
     write("/rfq.html", shell("/rfq.html", "Request for Quote | Strat Com",
         "Submit a request for quote to Strategic Components, LLC. Include the NSN or part number and the quantity required.", '''
-<section class="wrap pg narrow"><h1>Request for quote</h1><p class="lede">Fields marked * are required. All quotations and sales are subject to our <a href="/terms.html">quote and sales terms</a>.</p>
+<section class="wrap pg narrow"><h1>Request for quote</h1><p class="lede">Fields marked * are required. All quotations and sales are subject to our <a href="/terms.html#quotes">quote and sales terms</a>.</p>
 <form id="rfq" novalidate>
 <label>Name *<input name="name" required autocomplete="name"></label>
 <label>Business name *<input name="business" required autocomplete="organization"></label>
@@ -299,7 +299,7 @@ def main():
 </dl><p><a class="btn solid" href="/rfq.html">Request for quote</a></p></section>''', cur="/contact.html"))
 
     write("/terms.html", shell("/terms.html", "Quote and Sales Terms | Strat Com",
-        "Terms for quotes and sales from Strategic Components, LLC: export controls, payment, condition, warranty, returns and repairs.",
+        "Terms for quotes, purchase orders, returns, export compliance, and government orders from Strategic Components, LLC. Orders are prepaid, with a $300 minimum.",
         TERMS, cur="/terms.html"))
 
     write("/quality.html", shell("/quality.html", "Quality Assurance | Strat Com",
@@ -329,22 +329,62 @@ def main():
 # ---------------------------------------------------------------- terms page
 TERMS = '''
 <section class="wrap pg narrow terms"><h1>Quote and sales terms</h1>
-<p>All quotes and sales made by Strategic Components, LLC (&ldquo;Strat Com&rdquo;) are subject to the following terms and conditions.</p>
-
-<h2>Terms of sale</h2>
-<ol class="clauses">
-<li><strong>Orders and payment.</strong> The minimum order is $300. All orders are prepaid; payment is required in full before shipment. A convenience fee of 3% applies to all orders paid by credit card.</li>
-<li><strong>Delivery.</strong> All items are offered ex works from our shipping location, subject to prior sale and clerical error.</li>
-<li><strong>Condition and certification.</strong> Items are offered in commercial New Surplus condition unless otherwise noted. New Surplus condition is certified visually as to kind, count, condition and identification number, and is accompanied by our certificate of conformance. Unless specifically noted, a quote does not include FAA 8130 certification or OEM trace documentation. An item quoted in AR condition has been used and may require repair or overhaul prior to installation. Any label copy furnished with a quote is representative only, and a quoted quantity may include additional contract numbers or manufacturers.</li>
-<li><strong>Warranty and returns.</strong> Unless otherwise specified, items carry a 90-day warranty. Items must be examined within seven days of receipt, and an RMA number must be obtained from Strat Com before any return. Strat Com does not issue cash refunds; returns are eligible for exchange or credit only. Unless a return results from our error, a restocking fee of 50% applies to special order items and 25% to all other items.</li>
-</ol>
-
-<h2>Export controls</h2>
+<p class="lede">These terms cover quotes and sales by Strategic Components, LLC (&ldquo;Strat Com&rdquo;). Choose a section, or read them in order. Each heading has its own link.</p>
+<div class="termset">
+<nav class="termnav" aria-label="Terms sections">
+<a href="#quotes">Quotes</a>
+<a href="#orders">Purchase orders</a>
+<a href="#returns">Returns and warranty</a>
+<a href="#export">Export</a>
+<a href="#government">Government</a>
+<a href="#general">General</a>
+</nav>
+<section class="panel" id="quotes" tabindex="-1">
+<h2>Quotes</h2>
+<p>A quote is an offer for the items, quantities, and prices written on it. Pricing and availability are provided by quotation. A quote may be withdrawn before we accept an order, including because of prior sale or clerical error.</p>
+<h3>What the quote covers</h3>
+<p>Any lead time or delivery date is the date written on that quote. A quoted quantity may include more than one contract number or manufacturer. Label copy sent with a quote shows the kind of item being offered. It is not a promise that every unit will carry that same label.</p>
+<h3>Condition</h3>
+<p>Items are offered in commercial New Surplus condition unless the quote says otherwise. New Surplus condition is checked visually for kind, count, condition, and identification number, and the shipment includes our certificate of conformance. Unless the quote says otherwise, it does not include FAA Form 8130-3 or OEM trace documentation. An item quoted in AR condition has been used and may need repair or overhaul before installation.</p>
+<p>When a quote is accepted as an order, payment follows <a href="#orders">Purchase orders</a>. The minimum order is $300, and payment is required in full before shipment.</p>
+</section>
+<section class="panel" id="orders" tabindex="-1">
+<h2>Commercial purchase orders</h2>
+<p>A purchase order is read together with the quote it accepts and with these terms.</p>
+<h3>Payment</h3>
+<p>The minimum order is $300. All orders are prepaid; payment is required in full before shipment. A convenience fee of 3% applies to all orders paid by credit card.</p>
+<h3>Shipping</h3>
+<p>All items are offered ex works from our shipping location, subject to prior sale and clerical error.</p>
+<h3>Inspection</h3>
+<p>Examine the shipment within seven days of receipt. If something is wrong, follow <a href="#returns">Returns and warranty</a>.</p>
+<h3>Changes</h3>
+<p>To ask for a change or a cancellation after we have confirmed an order, write to <a href="mailto:sales@strategiccomponent.com">sales@strategiccomponent.com</a>. We will reply with whether the change can be made.</p>
+</section>
+<section class="panel" id="returns" tabindex="-1">
+<h2>Returns and warranty</h2>
+<p>Unless otherwise specified, items carry a 90-day warranty. Items must be examined within seven days of receipt, and an RMA number must be obtained from Strat Com before any return. Strat Com does not issue cash refunds; returns are eligible for exchange or credit only. Unless a return results from our error, a restocking fee of 50% applies to special order items and 25% to all other items.</p>
+</section>
+<section class="panel" id="export" tabindex="-1">
+<h2>Export compliance</h2>
+<h3>Controlled items</h3>
 <p>Unless otherwise noted, a quote may include Munitions List Items (MLI) or Commerce Controlled List Items (CCLI). Such property is controlled by the U.S. Government and, in many cases, may not be transferred (exported, sold or given) to a foreign country, a non-U.S. citizen or national, or a non-permanent U.S. resident without a valid export authorization from the Department of State or the Department of Commerce. The purchaser is responsible for determining the applicable requirements and for obtaining all necessary authorizations, licenses and approvals.</p>
+<h3>Laws that apply</h3>
 <p>The use, disposition, export and re-export of quoted items are subject to the provisions of law referenced in End-Use Certificate DLA Form 1822 (DEC 2001), including the Arms Export Control Act (22 USC 2751 et seq.); the Export Administration Act of 1979 (50 USC App. 2401 et seq.), as continued under Executive Order 12924; the International Traffic in Arms Regulations (22 CFR 120 et seq.); the Export Administration Regulations (15 CFR 730 et seq.); the Foreign Assets Control Regulations (31 CFR 500 et seq.); and the Espionage Act (18 USC 793 et seq.); together with all other applicable U.S. and international laws, orders, acts, agreements and regulations.</p>
+<h3>Foreign government purchasers</h3>
 <p>By accepting delivery, the purchaser represents and warrants that it is not an embassy or any agency or subdivision of a foreign government. A purchaser that is an embassy, or an agency or subdivision of a foreign government, must provide Strat Com with a copy of the State or Commerce Department license, or the license number, that permits it to receive and export the material.</p>
-
-<p>Questions regarding a quote may be directed to <a href="mailto:sales@strategiccomponent.com">sales@strategiccomponent.com</a>.</p>
+</section>
+<section class="panel" id="government" tabindex="-1">
+<h2>Government business</h2>
+<p>Say on the request whether it is for immediate purchase or in support of a government bid.</p>
+<p>An order may be placed for a U.S. government program, including through DLA or DIBBS, or under a prime contract or subcontract. Any flowdown that applies to that sale is the flowdown written into the order we confirm. A flowdown that is not in the confirmed order is not part of the sale.</p>
+<p>Payment on a government order is the same as on any other order: the minimum order is $300, and payment is required in full before shipment.</p>
+</section>
+<section class="panel" id="general" tabindex="-1">
+<h2>General</h2>
+<p>These terms apply to quotes and sales by Strategic Components, LLC, doing business as Strat Com. The written confirmation of an order states the commercial terms for that order, together with these terms.</p>
+<p>Questions may be sent to <a href="mailto:sales@strategiccomponent.com">sales@strategiccomponent.com</a>.</p>
+</section>
+</div>
 <p><a class="btn solid" href="/rfq.html">Request for quote</a></p></section>
 '''
 
@@ -356,7 +396,7 @@ DATACENTERS = '''
 <p>A turbine that generates power often runs for long continuous periods, which brings inspection and overhaul intervals around regularly. We supply the wear items and consumables those events require, including seals, bearings, filters, igniters, fuel and fluid components and sensors.</p>
 
 <h2>Quick-start power</h2>
-<p>Aeroderivative units are valued for rapid start and modular installation, which leaves little schedule margin for a missing part. When lead times are long, we search our own spare parts inventory and a network of trusted suppliers around the world for obsolete, discontinued and hard-to-find parts. State the date you need delivery on the request, and we will respond promptly.</p>
+<p>Aeroderivative units are valued for rapid start and modular installation, which leaves little schedule margin for a missing part. When lead times are long, we search a network of suppliers around the world for obsolete, discontinued and hard-to-find parts. State the date you need delivery on the request.</p>
 
 <h2>Verification and documentation</h2>
 <p>Each part is verified against its NSN and part number and is accompanied by a certificate of conformance. Items carry the warranty set out in our <a href="/terms.html">quote and sales terms</a>, and any documentation beyond the certificate of conformance is stated on each quotation. A mixed list covering engine, gear box, cooling, fluid, electrical and control items may be submitted as one request.</p>
@@ -381,10 +421,10 @@ DATACENTERS = '''
 # ---------------------------------------------------------------- quality page
 QUALITY = '''
 <section class="wrap pg narrow terms paper"><h1>Quality assurance</h1>
-<p>The Strat Com sourcing department specializes in the procurement of obsolete and discontinued components. We draw on our own spare parts inventory and a network of trusted suppliers around the world, and we support dozens of OEMs. Capabilities range from nuts and bolts, resistors and transistors, to fire control panels, swash plate assemblies and airframe components, and everything in between.</p>
+<p>The Strat Com sourcing department specializes in the procurement of obsolete and discontinued components. We work with a network of suppliers around the world, and we support dozens of OEMs. Capabilities range from nuts and bolts, resistors and transistors, to fire control panels, swash plate assemblies and airframe components, and everything in between.</p>
 
 <h2 class="nonum">Verification and quality control</h2>
-<p>Each part we supply is covered by a warranty of at least 90 days, as set out in our <a href="/terms.html">quote and sales terms</a>. Before delivery, every part undergoes in-house verification of its NSN and part number against the Federal Logistics Information Service database, at no charge to the purchaser, together with quality assurance review and signature testing. Each part is accompanied by a certificate of conformance.</p>
+<p>Each part we supply is covered by a warranty of at least 90 days, as set out in our <a href="/terms.html#returns">quote and sales terms</a>. Before delivery, every part undergoes in-house verification of its NSN and part number against the Federal Logistics Information Service database, at no charge to the purchaser, together with quality assurance review and signature testing. Each part is accompanied by a certificate of conformance.</p>
 
 <h2 class="nonum">Technical library</h2>
 <p>Strat Com maintains a private technical library that is among the most extensive in the industry, covering a wide range of aircraft and engines. The library includes prints and drawings, technical orders, overhaul manuals, work scopes, instructional data, Time Compliance Technical Orders and illustrated parts manuals. It also holds kit information, including cure-date kits, overhaul kits and quick engine change kits.</p>
