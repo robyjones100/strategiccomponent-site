@@ -42,12 +42,13 @@ def main():
         sitemap = open(os.path.join(tmp, "sitemap.xml"), encoding="utf-8").read()
         config = open(os.path.join(tmp, "_config.yml"), encoding="utf-8").read()
         robots = open(os.path.join(tmp, "robots.txt"), encoding="utf-8").read()
-        payment = (
-            "The minimum order is $300. All orders are prepaid; payment is required in full "
-            "before shipment. A convenience fee of 3% applies to all orders paid by credit card."
-        )
+        quality = open(os.path.join(tmp, "quality.html"), encoding="utf-8").read()
         checks = [
-            (payment in terms, "fixture terms missing the $300 prepaid clause"),
+            ("$300" in terms and "prepaid" in terms.lower() and "before shipment" in terms.lower() and "3%" in terms, "fixture terms missing prepaid $300 terms"),
+            ("90-day" not in terms + quality + index + centers and "90 days" not in terms + quality + index + centers, "fixture pages still state a 90-day warranty"),
+            (("30 days" in terms or "(30)" in terms) and "50%" in terms and "restocking" in terms and "West Virginia" in terms, "fixture terms missing validity, cancellation, or governing law"),
+            ("signature testing" not in quality, "quality page still mentions signature testing"),
+            ("15%" not in terms and "California" not in terms and "Butte" not in terms, "fixture terms still name 15%, California, or Butte County"),
             ("$250" not in terms, "fixture terms still say $250"),
             ("prepayment unless otherwise specified" not in terms, "fixture terms still hedge prepayment"),
             ("late charge" not in terms, "fixture terms still have a late charge"),
@@ -62,6 +63,11 @@ def main():
             ('"addressLocality":"Chico"' in index, "fixture JSON-LD missing Chico"),
             ("streetAddress" not in index and "telephone" not in index, "fixture JSON-LD has a street or telephone"),
             ('name="website" class="hp"' in rfq, "fixture RFQ page missing the honeypot"),
+            ('id="quotes"' in terms and 'id="orders"' in terms and 'id="returns"' in terms and 'id="export"' in terms and 'id="government"' in terms and 'id="general"' in terms, "fixture terms missing a section"),
+            ('href="#quotes"' in terms, "fixture terms tabs are not links"),
+            ("our own spare parts inventory" not in index + centers + open(os.path.join(tmp, "quality.html"), encoding="utf-8").read(), "fixture pages still claim owned inventory"),
+            ("AS9120" not in terms and "SAM " not in terms and "CAGE code" not in terms, "fixture terms add a registration claim"),
+            (all(s not in (terms + index + centers + rfq).lower() for s in ("aog", "after-hours", "after hours", "same-day", "same day", "hotline", "24/7")), "fixture pages imply AOG, after-hours, or same-day service"),
             (not os.path.exists(os.path.join(tmp, ".nojekyll")), "build.py wrote .nojekyll"),
             ("source/" in open(os.path.join(tmp, ".gitignore"), encoding="utf-8").read(), "gitignore missing source/"),
             (str(datetime.date.today().year) in index, "copyright year was not written"),
