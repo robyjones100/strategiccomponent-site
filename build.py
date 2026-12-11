@@ -14,6 +14,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "source", "inventory.csv")
 BASE = "https://strategiccomponent.com"
 PER_PAGE = 1000
+# False keeps the catalog files in the repo and leaves them off the public site.
+# tools/publish_site.py and the Jekyll exclude list both follow this flag.
+SHOW_CATALOG = False
 esc = html.escape
 
 # ---------------------------------------------------------------- cleaning
@@ -94,6 +97,8 @@ def shell(path, title, desc, body, cur="", extra_head="", bp=True):
     def nav(href, label):
         return f'<a href="{href}"{" aria-current=page" if cur == href else ""}>{label}</a>'
     canon = BASE + path.replace("index.html", "")
+    catalog_nav = nav("/inventory.html", "Inventory") if SHOW_CATALOG else ""
+    catalog_foot = '<a href="/inventory.html">Inventory</a><br>' if SHOW_CATALOG else ""
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
@@ -104,14 +109,31 @@ def shell(path, title, desc, body, cur="", extra_head="", bp=True):
 <link rel="stylesheet" href="/assets/style.css?v={_asset_v('style.css')}">{extra_head}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/assets/logo.png" alt="Strat Com – Strategic Components, LLC" width="226" height="62"></a>
-<nav aria-label="Main">{nav("/","Home")}{nav("/inventory.html","Inventory")}{nav("/quality.html","Quality")}{nav("/terms.html","Terms")}{nav("/contact.html","Contact")}<a class="btn" href="/rfq.html">Request for quote</a></nav></div></header>
+<nav aria-label="Main">{nav("/","Home")}{catalog_nav}{nav("/quality.html","Quality")}{nav("/terms.html","Terms")}{nav("/contact.html","Contact")}<a class="btn" href="/rfq.html">Request for quote</a></nav></div></header>
 <main id="main"{' class="bp"' if bp else ""}>{('<div class="bp-bg" aria-hidden="true" data-bps="' + bp_list() + '"></div>') if bp else ""}{body}</main>
 <footer class="site"><div class="wrap"><div class="foot"><a class="foot-home" href="/" aria-label="Strat Com home"><img class="foot-mark" src="/assets/logo-box.svg" alt="SC – Strat Com" width="132" height="132"></a>
 <div class="fcol"><p><strong>Strategic Components, LLC</strong><br>Doing business as Strat Com</p><address>Chico, CA</address></div>
 <div class="fcol"><p><strong>Contact</strong><br><a href="mailto:sales@strategiccomponent.com">sales@strategiccomponent.com</a><br><a href="mailto:info@strategiccomponent.com">info@strategiccomponent.com</a><br><a href="/rfq.html">Request for quote</a></p></div>
-<div class="fcol"><p><strong>Site</strong><br><a href="/inventory.html">Inventory</a><br><a href="/quality.html">Quality Assurance</a><br><a href="/terms.html">Terms</a><br><a href="/data-centers.html">Data Centers</a><br><a href="/contact.html">Contact</a></p></div></div>
+<div class="fcol"><p><strong>Site</strong><br>{catalog_foot}<a href="/quality.html">Quality Assurance</a><br><a href="/terms.html">Terms</a><br><a href="/data-centers.html">Data Centers</a><br><a href="/contact.html">Contact</a></p></div></div>
 <p class="fine">&copy; {datetime.date.today().year} Strategic Components, LLC. All rights reserved.</p>
 </div></footer><script src="/assets/site.js?v={_asset_v('site.js')}"></script></body></html>'''
+
+def pages_config_text():
+    """Jekyll exclude list. Catalog paths are added only while SHOW_CATALOG is false."""
+    exclude = ["README.md", "build.py", "tools", "source", "_site", ".github"]
+    if not SHOW_CATALOG:
+        exclude += ["inventory.html", "inventory", "data"]
+    lines = [
+        "# While Pages deploys from the main branch, Jekyll publishes that branch.",
+        "# These paths stay in the repository and are left out of the site.",
+        "# After Settings > Pages > Source is GitHub Actions, tools/publish_site.py",
+        "# is the allowlist and this file is not published.",
+        "# Catalog publishing follows SHOW_CATALOG in build.py. build.py rewrites",
+        "# this exclude list when it runs, and tools/publish_site.py checks the two agree.",
+        "exclude:",
+    ]
+    lines += [f"  - {item}" for item in exclude]
+    return "\n".join(lines) + "\n"
 
 def write(path, content):
     full = os.path.join(ROOT, path.lstrip("/"))
@@ -215,22 +237,36 @@ def main():
                   "legalName": "Strategic Components, LLC", "url": BASE + "/", "logo": BASE + "/assets/logo-box-512.png",
                   "email": "sales@strategiccomponent.com",
                   "address": {"@type": "PostalAddress", "addressLocality": "Chico", "addressRegion": "CA", "addressCountry": "US"}})
+    if SHOW_CATALOG:
+        home_desc = ("Strategic Components, LLC supplies obsolete and hard-to-find components to the aerospace and defense industries, "
+                     "and continuous-service parts for AI data center applications. Search the catalog by NSN, part number or description and submit a request for quote.")
+        home_more = (f" Search {n:,} catalog listings by NSN, part number or description, or submit a request for quote for any item not listed.")
+        home_search = "\n" + SEARCH_FORM.format(v="")
+        home_procure = '''<dt>Catalog</dt><dd>Each listing identifies the NSN, part number, manufacturer, description and end use.</dd>
+<dt>Pricing</dt><dd>Pricing and availability are provided by quotation. Please submit the NSN or part number and the quantity required.</dd>
+<dt>Requirements</dt><dd>Please indicate on the request whether it is for immediate purchase or in support of a government bid.</dd>'''
+        home_cta = "Item not listed in the catalog?"
+    else:
+        home_desc = ("Strategic Components, LLC supplies obsolete and hard-to-find components to the aerospace and defense industries, "
+                     "and continuous-service parts for AI data center applications. Submit a request for quote with the NSN or part number and the quantity required.")
+        home_more = ""
+        home_search = " Submit a request for quote with the NSN or part number and the quantity required."
+        home_procure = '''<dt>Quotation</dt><dd>Pricing and availability are provided by quotation. Submit the NSN or part number and the quantity on the <a href="/rfq.html">request for quote</a> form.</dd>
+<dt>Requirements</dt><dd>Please indicate on the request whether it is for immediate purchase or in support of a government bid.</dd>'''
+        home_cta = "Need a part?"
     write("/index.html", shell("/index.html", "Strat Com | Aerospace and Defense Components",
-        "Strategic Components, LLC supplies obsolete and hard-to-find components to the aerospace and defense industries, and continuous-service parts for AI data center applications. Search the catalog by NSN, part number or description and submit a request for quote.", f'''
+        home_desc, f'''
 <section class="hero photo"><div class="wrap"><h1>Obsolete and hard-to-find components for aerospace and defense</h1>
-<p class="lede">Strategic Components, LLC supplies obsolete and hard-to-find components to the aerospace and defense industries. <span class="more">We are extending that supply to continuous-service parts for AI data center applications and the quick-start energy demands that follow. Search {n:,} catalog listings by NSN, part number or description, or submit a request for quote for any item not listed.</span></p>
-{SEARCH_FORM.format(v="")}</div></section>
+<p class="lede">Strategic Components, LLC supplies obsolete and hard-to-find components to the aerospace and defense industries. <span class="more">We are extending that supply to continuous-service parts for AI data center applications and the quick-start energy demands that follow.{home_more}</span>{home_search}</p></div></section>
 <section class="band"><div class="wrap"><h2>Capabilities</h2>
 <p class="prose">Capabilities range from nuts and bolts, resistors and transistors, to fire control panels, swash plate assemblies and airframe components, and everything in between.</p>
 <details class="fold" open><summary><h2>Markets</h2></summary>
 <dl class="ruled"><dt>Aerospace and defense</dt><dd>Obsolete, discontinued and hard-to-find components, drawn from our own spare parts inventory and a network of trusted suppliers worldwide. See <a href="/quality.html">quality assurance</a>.</dd>
 <dt>AI data center power</dt><dd>Parts for continuous service and for quick-start generation, including converted jet engines and aeroderivative turbines. See <a href="/data-centers.html">data centers</a>.</dd></dl></details>
 <details class="fold" open><summary><h2>Procurement</h2></summary>
-<dl class="ruled"><dt>Catalog</dt><dd>Each listing identifies the NSN, part number, manufacturer, description and end use.</dd>
-<dt>Pricing</dt><dd>Pricing and availability are provided by quotation. Please submit the NSN or part number and the quantity required.</dd>
-<dt>Requirements</dt><dd>Please indicate on the request whether it is for immediate purchase or in support of a government bid.</dd></dl></details></div></section>
+<dl class="ruled">{home_procure}</dl></details></div></section>
 <section class="pband"><div class="wrap"><h2>Sustaining American-built systems, legacy fleets to the future of power</h2><p>From the platforms that built the supply chain to the turbines that will power what comes next, we source the parts that keep them in service.</p></div></section>
-<section class="cta"><div class="wrap"><h2>Item not listed in the catalog?</h2><a class="btn solid" href="/rfq.html">Request for quote</a></div></section>''',
+<section class="cta"><div class="wrap"><h2>{home_cta}</h2><a class="btn solid" href="/rfq.html">Request for quote</a></div></section>''',
         cur="/", extra_head=org, bp=False))
 
     write("/rfq.html", shell("/rfq.html", "Request for Quote | Strat Com",
@@ -268,17 +304,21 @@ def main():
         "How Strategic Components, LLC verifies and backs its parts, and the private technical library behind our sourcing of obsolete and hard-to-find components.",
         QUALITY, cur="/quality.html"))
 
+    catalog_link = (' You may also <a href="/inventory.html">search the inventory catalog</a>.' if SHOW_CATALOG else "")
     write("/data-centers.html", shell("/data-centers.html", "AI Data Center Power Parts | Strat Com",
         "Continuous-service and quick-start parts for AI data center power: converted jet engines and aeroderivative turbines, seals, bearings, fuel and fluid components, gear boxes and more. Submit a request for quote.",
-        DATACENTERS, cur="/data-centers.html"))
+        DATACENTERS.replace("<!-- catalog-link -->", catalog_link), cur="/data-centers.html"))
 
     # housekeeping files
-    urls = ["/", "/inventory.html", "/rfq.html", "/quality.html", "/terms.html", "/contact.html", "/data-centers.html"] + [page_url(i) for i in range(2, total + 1)]
+    urls = ["/", "/rfq.html", "/quality.html", "/terms.html", "/contact.html", "/data-centers.html"]
+    if SHOW_CATALOG:
+        urls = ["/", "/inventory.html", "/rfq.html", "/quality.html", "/terms.html", "/contact.html", "/data-centers.html"] + [page_url(i) for i in range(2, total + 1)]
     nojekyll = os.path.join(ROOT, ".nojekyll")
     if os.path.isfile(nojekyll):
         os.remove(nojekyll)
     write("/CNAME", "strategiccomponent.com\n")
     write("/.gitignore", "source/\n__pycache__/\n.DS_Store\n.nojekyll\n_site/\n")
+    write("/_config.yml", pages_config_text())
     write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>\n")
@@ -332,7 +372,7 @@ DATACENTERS = '''
 <p>We will work with you to meet your needs, as they arise.</p>
 
 <h2 class="nonum">Request a quote</h2>
-<p>We support engine converters and overhaul shops, developers and operators of on-site power, and the contractors who package and maintain it. Submit the part number or NSN, the engine or platform, the quantity and the date you need delivery. If you have only a description or a drawing, send that and we will source the part. You may also <a href="/inventory.html">search the inventory catalog</a>.</p>
+<p>We support engine converters and overhaul shops, developers and operators of on-site power, and the contractors who package and maintain it. Submit the part number or NSN, the engine or platform, the quantity and the date you need delivery. If you have only a description or a drawing, send that and we will source the part.<!-- catalog-link --></p>
 <p><a class="btn solid" href="/rfq.html">Request for quote</a></p></section>
 '''
 
