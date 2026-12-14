@@ -44,7 +44,8 @@ def main():
         robots = open(os.path.join(tmp, "robots.txt"), encoding="utf-8").read()
         quality = open(os.path.join(tmp, "quality.html"), encoding="utf-8").read()
         checks = [
-            ("$300" in terms and "prepaid" in terms.lower() and "before shipment" in terms.lower() and "3%" in terms, "fixture terms missing prepaid $300 terms"),
+            ("$300" in terms and "prepaid" in terms.lower() and "before shipment" in terms.lower() and "3.5%" in terms, "fixture terms missing prepaid $300 terms"),
+            ("three percent (3%)" not in terms, "fixture terms still say three percent (3%)"),
             ("90-day" not in terms + quality + index + centers and "90 days" not in terms + quality + index + centers, "fixture pages still state a 90-day warranty"),
             (("30 days" in terms or "(30)" in terms) and "50%" in terms and "restocking" in terms and "West Virginia" in terms, "fixture terms missing validity, cancellation, or governing law"),
             ("signature testing" not in quality, "quality page still mentions signature testing"),
