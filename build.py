@@ -368,7 +368,7 @@ TERMS = '''
 <li>Seller shall accept an Order only after Seller has confirmed the Order in writing and has received payment in full.</li>
 <li>The minimum value of an Order shall be three hundred U.S. dollars ($300).</li>
 <li>All Orders are prepaid. Payment shall be made in full before shipment.</li>
-<li>Seller shall add a convenience fee of three percent (3%) to any Order that Buyer pays by credit card.</li>
+<li>Seller shall add a convenience fee of three and one-half percent (3.5%) to any Order that Buyer pays by credit card.</li>
 <li>Buyer may cancel before Seller accepts the Order. Seller shall charge no fee for that cancellation.</li>
 <li>After Seller accepts the Order, cancellation shall carry a restocking fee of fifty percent (50%) of the Order. That fee applies to every Order, unless the Quotation states a different cancellation term or the parties agree in writing to a different term.</li>
 <li>Buyer shall not cancel an Order after Seller has shipped the Goods.</li>

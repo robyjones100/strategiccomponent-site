@@ -164,8 +164,10 @@ def main():
     index = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
     rfq = open(os.path.join(OUT, "rfq.html"), encoding="utf-8").read()
     site_js = open(os.path.join(OUT, "assets", "site.js"), encoding="utf-8").read()
-    if "$300" not in terms or "prepaid" not in terms.lower() or "before shipment" not in terms.lower() or "3%" not in terms:
+    if "$300" not in terms or "prepaid" not in terms.lower() or "before shipment" not in terms.lower() or "3.5%" not in terms:
         sys.exit("terms.html is missing the prepaid $300 clause")
+    if "three percent (3%)" in terms:
+        sys.exit("terms.html still says three percent (3%)")
     if "90-day" in terms or "90 days" in terms:
         sys.exit("terms.html still states a 90-day warranty")
     if 'name="website" class="hp"' not in rfq:
